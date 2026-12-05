@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Personalize a mug</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}h1,h3{font-family:'Young Serif',serif;font-weight:400;margin:0}</style>
+</helmet>
+<div style="background: #F5F0E8; color: #1C1B1A; font-family: 'Nunito Sans', sans-serif; line-height: 1.5; min-height: 100%">
+<dc-import name="Header" hint-size="100%,90px"></dc-import>
+<main style="max-width: 1160px; margin: 0 auto; padding: 32px 16px 64px; display: flex; flex-wrap: wrap; gap: 44px">
+<section style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #E9D8C6; border-radius: 24px; padding: 24px">
+<svg viewBox="0 0 320 300" style="width: 100%; display: block" role="img" aria-label="Live mug preview">
+<path d="M70 55h160v180q0 25-25 25H95q-25 0-25-25z" fill="{{colour}}"></path>
+<path d="M230 90h20q45 0 45 55t-45 55h-20v-24h18q23 0 23-31t-23-31h-18z" fill="{{colour}}"></path>
+<text x="150" y="140" text-anchor="middle" font-family="Young Serif, serif" font-size="22" fill="{{ink}}">{{name}}</text>
+<text x="150" y="175" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" fill="{{ink}}">{{msg}}</text>
+</svg>
+</div>
+<span style="font-size: 13px; color: #55514C">Live preview. A final proof is shared for approval before printing.</span>
+</section>
+<section style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 800; color: #B0300F">ALPRINT ORIGINAL</span>
+<h1 style="font-size: 40px; line-height: 1.15">Name &amp; message mug</h1>
+<strong style="font-size: 24px">{{total}}</strong>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Name (up to 14 letters)<input value="{{name}}" onChange="{{setName}}" maxlength="14" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #CFC3B1; background: #FBF8F3; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Message (up to 30 letters)<input value="{{msg}}" onChange="{{setMsg}}" maxlength="30" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #CFC3B1; background: #FBF8F3; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Upload a photo for the back<input type="file" accept="image/*" style="padding: 12px; border: 1.5px dashed #A8987F; border-radius: 12px; font: inherit"></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong>Mug colour</strong><div style="display: flex; gap: 10px"><sc-for list="{{colours}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" aria-label="{{c.label}}" aria-pressed="{{c.on}}" style="width: 46px; height: 46px; border-radius: 99px; background: {{c.hex}}; border: 1px solid #A8987F; outline: {{c.ring}}; outline-offset: 2px; cursor: pointer"></button></sc-for></div></div>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{wrap}}" onChange="{{toggleWrap}}" style="width: 20px; height: 20px">Premium gift wrap and handwritten card (+₹99)</label>
+<button onClick="{{add}}" style="height: 54px; border: 0; border-radius: 14px; background: #C23612; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">{{btn}}</button>
+<span style="font-size: 13px; color: #55514C">Sample timeline: made in 2 days. Personalized items can be changed until you approve the proof.</span>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+state = { name: 'Aanya', msg: 'Happy birthday!', c: 0, wrap: false, added: false };
+renderVals() {
+const cs = [['Cream','#FBF8F3','#1C1B1A'],['Charcoal','#1C1B1A','#F5F0E8'],['Tangerine','#C23612','#FFFFFF'],['Sage','#C8D3C0','#1C1B1A']];
+const s = this.state;
+return {
+name: s.name, msg: s.msg, wrap: s.wrap, colour: cs[s.c][1], ink: cs[s.c][2],
+total: s.wrap ? '₹498' : '₹399', btn: s.added ? 'Added to cart ✓' : 'Add to cart',
+setName: e => this.setState({ name: e.target.value }),
+setMsg: e => this.setState({ msg: e.target.value }),
+toggleWrap: () => this.setState({ wrap: !s.wrap }),
+add: () => this.setState({ added: true }),
+colours: cs.map((x, i) => ({ label: x[0], hex: x[1], on: i === s.c, ring: i === s.c ? '2px solid #1C1B1A' : 'none', pick: () => this.setState({ c: i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build your hamper</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;margin:0}p{margin:0}</style>
+</helmet>
+<div style="background: #F5F0E8; color: #1C1B1A; font-family: 'Nunito Sans', sans-serif; line-height: 1.5; min-height: 100%">
+<dc-import name="Header" hint-size="100%,90px"></dc-import>
+<main style="max-width: 1160px; margin: 0 auto; padding: 32px 16px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="font-size: 44px; line-height: 1.15">Build your own hamper</h1>
+<h2 style="font-size: 22px">1. Choose a box</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{boxes}}" as="b" hint-placeholder-count="3"><button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="min-height: 52px; padding: 0 20px; border-radius: 14px; border: 1.5px solid #1C1B1A; background: {{b.bg}}; color: {{b.fg}}; font: inherit; font-weight: 700; cursor: pointer">{{b.label}}</button></sc-for></div>
+<h2 style="font-size: 22px">2. Fill it</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6"><article style="background: #FBF8F3; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; border: 2px solid {{p.edge}}">
+<div style="height: 160px; border-radius: 10px; overflow: hidden"><dc-import name="Art" kind="{{p.kind}}" hint-size="100%,160px"></dc-import></div>
+<h3 style="font-size: 16px">{{p.title}}</h3><span style="font-size: 12px; color: #55514C">{{p.by}}</span><strong>₹{{p.price}}</strong>
+<button onClick="{{p.toggle}}" style="height: 44px; border-radius: 10px; border: 1.5px solid #1C1B1A; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-weight: 800; cursor: pointer">{{p.btn}}</button>
+</article></sc-for>
+</div>
+<h2 style="font-size: 22px">3. Add your message</h2>
+<textarea aria-label="Gift message" value="{{note}}" onChange="{{setNote}}" maxlength="150" rows="3" style="padding: 14px; border-radius: 12px; border: 1px solid #CFC3B1; background: #FBF8F3; font: inherit"></textarea>
+</section>
+<aside style="flex: 1 1 300px; background: #1C1B1A; color: #F5F0E8; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-size: 24px">Your hamper</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>{{boxName}}</span><span>₹{{boxPrice}}</span></div>
+<sc-for list="{{chosen}}" as="x" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span>{{x.title}}</span><span>₹{{x.price}}</span></div></sc-for>
+<p style="font-style: italic; color: #D8D0C4; border-top: 1px solid #4A4743; padding-top: 12px">“{{note}}”</p>
+<div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 800"><span>Total</span><span>₹{{total}}</span></div>
+<button onClick="{{order}}" style="height: 52px; border: 0; border-radius: 12px; background: #C23612; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">{{btn}}</button>
+<p style="font-size: 12px; color: #D8D0C4">Items from different creators are packed into one box. Dispatch follows the longest making time. Sample prices.</p>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+state = { box: 1, sel: { 0: true, 1: true }, note: 'Happy birthday! Made this one just for you.', done: false };
+renderVals() {
+const s = this.state;
+const boxes = [['Kraft box',149],['Keepsake box',299],['Luxury trunk',699]];
+const raw = [['mug','Personalized mug','AlPrint original',399],['candle','Handmade candle','Sample candle maker',349],['resin','Resin coaster pair','Sample resin artist',499],['jewel','Charm bracelet','Sample jewellery maker',449],['bouquet','Mini crochet bouquet','Sample crochet creator',399],['frame','Mini photo frame','AlPrint original',349]];
+const items = raw.map((a, i) => { const on = !!s.sel[i]; return { kind: a[0], title: a[1], by: a[2], price: a[3], on, edge: on ? '#E8451E' : '#FBF8F3', bg: on ? '#1C1B1A' : 'transparent', fg: on ? '#F5F0E8' : '#1C1B1A', btn: on ? 'Remove' : 'Add to box', toggle: () => this.setState({ sel: { ...s.sel, [i]: !on }, done: false }) }; });
+const chosen = items.filter(x => x.on);
+return {
+items, chosen, note: s.note, boxName: boxes[s.box][0], boxPrice: boxes[s.box][1],
+total: boxes[s.box][1] + chosen.reduce((t, x) => t + x.price, 0),
+boxes: boxes.map((b, i) => ({ label: b[0] + ' · ₹' + b[1], on: i === s.box, bg: i === s.box ? '#1C1B1A' : '#FBF8F3', fg: i === s.box ? '#F5F0E8' : '#1C1B1A', pick: () => this.setState({ box: i, done: false }) })),
+setNote: e => this.setState({ note: e.target.value }),
+btn: s.done ? 'Hamper added ✓' : 'Add hamper to cart',
+order: () => this.setState({ done: true })
+};
+}
+}
+</script>
+</body>
+</html>

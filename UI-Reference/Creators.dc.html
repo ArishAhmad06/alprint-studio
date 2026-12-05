@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creators, selling and corporate gifting</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;margin:0}p{margin:0}</style>
+</helmet>
+<div style="background: #F5F0E8; color: #1C1B1A; font-family: 'Nunito Sans', sans-serif; line-height: 1.5; min-height: 100%">
+<dc-import name="Header" hint-size="100%,90px"></dc-import>
+<main style="max-width: 1160px; margin: 0 auto; padding: 40px 16px 64px; display: flex; flex-direction: column; gap: 64px">
+<section style="display: flex; flex-direction: column; gap: 22px">
+<h1 style="font-size: 48px; line-height: 1.15">Meet the makers</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<article style="background: #FBF8F3; border-radius: 18px; overflow: hidden"><div style="height: 190px"><dc-import name="Art" kind="resin" hint-size="100%,190px"></dc-import></div><div style="padding: 16px"><h3 style="font-size: 19px">Resin art studio</h3><p style="font-size: 13px; color: #55514C">Sample profile · Trays, nameplates, preserved flowers</p></div></article>
+<article style="background: #FBF8F3; border-radius: 18px; overflow: hidden"><div style="height: 190px"><dc-import name="Art" kind="bouquet" hint-size="100%,190px"></dc-import></div><div style="padding: 16px"><h3 style="font-size: 19px">Crochet bouquet maker</h3><p style="font-size: 13px; color: #55514C">Sample profile · Forever flowers, custom colours</p></div></article>
+<article style="background: #FBF8F3; border-radius: 18px; overflow: hidden"><div style="height: 190px"><dc-import name="Art" kind="hamper" hint-size="100%,190px"></dc-import></div><div style="padding: 16px"><h3 style="font-size: 19px">Hamper house</h3><p style="font-size: 13px; color: #55514C">Sample profile · Birthday, wedding, corporate</p></div></article>
+<article style="background: #FBF8F3; border-radius: 18px; overflow: hidden"><div style="height: 190px"><dc-import name="Art" kind="candle" hint-size="100%,190px"></dc-import></div><div style="padding: 16px"><h3 style="font-size: 19px">Candle workshop</h3><p style="font-size: 13px; color: #55514C">Sample profile · Soy candles, return gifts</p></div></article>
+</div>
+</section>
+<section style="background: #ECE2D3; border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 36px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 36px; line-height: 1.15">Make it at home. Sell it with us.</h2>
+<p><strong>1. Apply</strong> with photos of your real work.</p>
+<p><strong>2. Get reviewed</strong> with a quality check and sample order.</p>
+<p><strong>3. List products</strong> with honest making times.</p>
+<p><strong>4. Get orders and payouts</strong> after delivery.</p>
+<p style="font-size: 13px; color: #4D4A46">Commission and payout schedule: [to be decided]</p>
+</div>
+<div style="flex: 1 1 320px; background: #FBF8F3; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="font-size: 22px">Apply to sell</h3>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">Your name<input style="height: 46px; border-radius: 10px; border: 1px solid #CFC3B1; padding: 0 12px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">What do you make?<input style="height: 46px; border-radius: 10px; border: 1px solid #CFC3B1; padding: 0 12px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700">City<input style="height: 46px; border-radius: 10px; border: 1px solid #CFC3B1; padding: 0 12px; font: inherit"></label>
+<button onClick="{{apply}}" style="height: 50px; border: 0; border-radius: 12px; background: #C23612; color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer">{{applyLabel}}</button>
+</div>
+</section>
+<section style="background: #1C1B1A; color: #F5F0E8; border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 36px; line-height: 1.15">Corporate &amp; event gifting</h2>
+<p style="color: #D8D0C4">Employee welcome kits, festive hampers and wedding return gifts, with your branding and personal names.</p>
+<button onClick="{{quote}}" style="align-self: flex-start; height: 50px; padding: 0 24px; border: 0; border-radius: 12px; background: #F5F0E8; color: #1C1B1A; font: inherit; font-weight: 800; cursor: pointer">{{quoteLabel}}</button>
+</div>
+<div style="flex: 1 1 320px; height: 260px; border-radius: 18px; overflow: hidden"><dc-import name="Art" kind="bottle" hint-size="100%,260px"></dc-import></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+state = { a: false, q: false };
+renderVals() {
+return { applyLabel: this.state.a ? 'Application noted (demo)' : 'Send application', quoteLabel: this.state.q ? 'Quote requested (demo)' : 'Request a bulk quote', apply: () => this.setState({ a: true }), quote: () => this.setState({ q: true }) };
+}
+}
+</script>
+</body>
+</html>

@@ -19,9 +19,12 @@ import type {
   AdminProductListItemDto,
   AdminVariantDto,
   CategoryRefDto,
+  MediaRecord,
   PaginationMeta,
+  PrimaryImageDto,
   ProductStatus,
   ProductWithRelations,
+  PublicMediaDto,
   PublicProductDetailDto,
   PublicProductListItemDto,
   PublicVariantDto,
@@ -92,6 +95,48 @@ const toAdminVariant = (variant: VariantRecord): AdminVariantDto => ({
   updatedAt: variant.updatedAt.toString(),
 });
 
+// Only the fields the storefront needs; storageKey/metadata stay internal.
+const toPublicMedia = (media: MediaRecord): PublicMediaDto => ({
+  id: media.id,
+  type: media.type,
+  url: media.url,
+  altText: media.altText,
+  sortOrder: media.sortOrder,
+  isPrimary: media.isPrimary,
+});
+
+/**
+ * Selection rule:
+ * 1. Only media of type "IMAGE".
+ * 2. Pick isPrimary === true first.
+ * 3. Otherwise first by sortOrder.
+ * 4. Break ties by sortOrder, then id.
+ */
+const selectPrimaryImage = (
+  media: MediaRecord[],
+): PrimaryImageDto | null => {
+  const images = media.filter((item) => item.type === "IMAGE");
+  if (images.length === 0) {
+    return null;
+  }
+
+  const sorted = [...images].sort((a, b) => {
+    if (a.isPrimary !== b.isPrimary) {
+      return a.isPrimary ? -1 : 1;
+    }
+    if (a.sortOrder !== b.sortOrder) {
+      return a.sortOrder - b.sortOrder;
+    }
+    return a.id.localeCompare(b.id);
+  });
+
+  const chosen = sorted[0];
+  return {
+    url: chosen.url,
+    altText: chosen.altText,
+  };
+};
+
 const categoryRefs = (
   ids: string[],
   categories: Map<string, CategoryRecord>,
@@ -120,6 +165,7 @@ const toPublicListItem = (
   isCustomizable: product.isCustomizable,
   priceFrom: priceFrom(product.variants),
   variantCount: activeVariants(product.variants).length,
+  primaryImage: selectPrimaryImage(product.media),
   categories: categoryRefs(product.categoryIds, categories, true),
 });
 
@@ -205,6 +251,9 @@ export class ProductService {
     return {
       ...toPublicListItem(product, categories),
       variants: activeVariants(product.variants).map(toPublicVariant),
+      media: product.media
+        .filter((media) => media.type === "IMAGE")
+        .map(toPublicMedia),
     };
   }
 

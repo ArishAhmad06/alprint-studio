@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop gifts</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>body{margin:0}h1,h3{font-family:'Young Serif',serif;font-weight:400;margin:0}</style>
+</helmet>
+<div style="background: #F5F0E8; color: #1C1B1A; font-family: 'Nunito Sans', sans-serif; line-height: 1.5; min-height: 100%">
+<dc-import name="Header" hint-size="100%,90px"></dc-import>
+<main style="max-width: 1160px; margin: 0 auto; padding: 28px 16px 64px; display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 13px; color: #55514C">Home / Shop</span>
+<h1 style="font-size: 56px; line-height: 1.1">Shop</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid #CFC3B1; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-weight: 700; cursor: pointer">{{c.name}}</button></sc-for>
+</div>
+<span style="font-size: 13px; color: #55514C">Showing {{count}} sample products</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+<article style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 330px; border-radius: 16px; overflow: hidden; position: relative"><dc-import name="Art" kind="{{p.kind}}" hint-size="100%,330px"></dc-import>
+<button onClick="{{p.save}}" aria-label="Save to wishlist" aria-pressed="{{p.saved}}" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 99px; border: 0; background: #FBF8F3; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.fill}}" stroke="#1C1B1A" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<span style="position: absolute; left: 12px; bottom: 12px; background: #FBF8F3; border-radius: 99px; padding: 5px 12px; font-size: 12px; font-weight: 700">{{p.lead}}</span></div>
+<h3 style="font-size: 19px; margin-top: 8px">{{p.title}}</h3>
+<span style="font-size: 13px; color: #55514C">{{p.by}}</span>
+<strong>{{p.price}}</strong>
+<button onClick="{{p.add}}" style="height: 46px; border: 0; border-radius: 12px; background: #1C1B1A; color: #F5F0E8; font: inherit; font-weight: 800; cursor: pointer">{{p.btn}}</button>
+</article>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+state = { cat: 'All', saved: {}, cart: {} };
+renderVals() {
+const all = [
+['mug','Name & photo mug','AlPrint original','₹399','Customized','Made in 2 days'],
+['resin','Ocean resin tray','Sample resin artist','₹1,299','Resin art','Made in 6 days'],
+['bouquet','Crochet tulip bouquet','Sample crochet creator','₹899','Bouquets','Made in 4 days'],
+['hamper','Self-care hamper','Sample hamper studio','₹1,699','Hampers','Ready to ship'],
+['tee','Your design tee','AlPrint original','₹549','Customized','Made in 3 days'],
+['candle','Soy candle, rose','Sample candle maker','₹449','Handmade','Ready to ship'],
+['frame','Memory photo frame','AlPrint original','₹899','Customized','Made in 3 days'],
+['jewel','Pressed-flower pendant','Sample jewellery maker','₹699','Handmade','Made in 5 days'],
+['hoodie','Embroidered name hoodie','AlPrint original','₹1,299','Customized','Made in 5 days']];
+const list = all.filter(a => this.state.cat === 'All' || a[4] === this.state.cat);
+const tog = (key, i) => this.setState({ [key]: { ...this.state[key], [i]: !this.state[key][i] } });
+return {
+count: list.length,
+cats: ['All','Customized','Handmade','Resin art','Bouquets','Hampers'].map(n => ({ name: n, on: n === this.state.cat, bg: n === this.state.cat ? '#1C1B1A' : '#FBF8F3', fg: n === this.state.cat ? '#F5F0E8' : '#1C1B1A', pick: () => this.setState({ cat: n }) })),
+items: list.map(a => ({ kind: a[0], title: a[1], by: a[2], price: a[3], lead: a[5], saved: !!this.state.saved[a[1]], fill: this.state.saved[a[1]] ? '#E8451E' : 'none', btn: this.state.cart[a[1]] ? 'Added ✓' : 'Add to cart', save: () => tog('saved', a[1]), add: () => tog('cart', a[1]) }))
+};
+}
+}
+</script>
+</body>
+</html>

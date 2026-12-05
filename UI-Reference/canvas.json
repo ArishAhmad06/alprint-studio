@@ -1,0 +1,82 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 3000,
+      "title": "1 Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Shop.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1900,
+      "title": "2 Shop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Personalize.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1100,
+      "title": "3 Personalize",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Hamper.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1200,
+      "title": "4 Build a hamper",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Creators.dc.html",
+      "x": 0,
+      "y": 3120,
+      "w": 1280,
+      "h": 2100,
+      "title": "5 Creators, selling, corporate",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile.dc.html",
+      "x": 1360,
+      "y": 3120,
+      "w": 390,
+      "h": 844,
+      "title": "6 Mobile home",
+      "is_interactive": true
+    },
+    {
+      "file": "Header.dc.html",
+      "x": 1830,
+      "y": 3120,
+      "w": 1280,
+      "h": 90,
+      "title": "Shared header"
+    },
+    {
+      "file": "Art.dc.html",
+      "x": 1830,
+      "y": 3330,
+      "w": 300,
+      "h": 300,
+      "title": "Shared illustration"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

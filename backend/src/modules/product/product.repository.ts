@@ -12,6 +12,7 @@ import type {
   ProductWithRelations,
   UpdateProductData,
   UpdateVariantData,
+  MediaRecord,
   VariantRecord,
 } from "./product.types.js";
 
@@ -31,6 +32,7 @@ const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 type ProductRow = ProductRecord & {
   variants: VariantRecord[];
   categories: { categoryId: string }[];
+  media: MediaRecord[];
 };
 
 const toProductWithRelations = (row: ProductRow): ProductWithRelations => ({
@@ -47,6 +49,9 @@ const toProductWithRelations = (row: ProductRow): ProductWithRelations => ({
     (a, b) => a.sortOrder - b.sortOrder || a.sku.localeCompare(b.sku),
   ),
   categoryIds: row.categories.map((link) => link.categoryId),
+  media: [...row.media].sort(
+    (a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id),
+  ),
 });
 
 export class ProductRepository implements IProductRepository {
@@ -91,6 +96,7 @@ export class ProductRepository implements IProductRepository {
       .offset((params.page - 1) * params.limit)
       .include("variants")
       .include("categories")
+      .include("media")
       .all();
 
     return {
@@ -103,6 +109,7 @@ export class ProductRepository implements IProductRepository {
     const row = await db.orm.public.Product.where({ id })
       .include("variants")
       .include("categories")
+      .include("media")
       .first();
 
     return row ? toProductWithRelations(row) : null;
@@ -112,6 +119,7 @@ export class ProductRepository implements IProductRepository {
     const row = await db.orm.public.Product.where({ slug })
       .include("variants")
       .include("categories")
+      .include("media")
       .first();
 
     return row ? toProductWithRelations(row) : null;

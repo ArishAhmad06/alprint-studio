@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product illustration</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div style="width: 100%; height: 100%; min-height: 160px; display: flex; background: {{bg}}">
+<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; flex: 1" aria-hidden="true">
+<ellipse cx="100" cy="168" rx="66" ry="8" fill="#1C1B1A" opacity="0.1"></ellipse>
+<path d="{{a}}" fill="{{c1}}"></path>
+<path d="{{b}}" fill="{{c2}}"></path>
+<path d="{{c}}" fill="{{c3}}"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["mug","tee","frame","resin","bouquet","hamper","candle","hoodie","bottle","jewel"],"default":"hamper"},"$preview":{"width":300,"height":300}}'>
+class Component extends DCLogic {
+renderVals() {
+const k = {
+mug: ['#E9D8C6','M55 70h75v80q0 16-16 16H71q-16 0-16-16z','M130 85h12q24 0 24 27t-24 27h-12v-13h11q11 0 11-14t-11-14h-11z','M92 100c8-14 30 0 0 24-30-24-8-38 0-24z','#FBF8F3','#FBF8F3','#E8451E'],
+tee: ['#DCE0D5','M72 40l-44 25 14 34 18-7v74h80V92l18 7 14-34-44-25q-8 16-28 16T72 40z','M80 100h40v8H80z','M88 116h24v6H88z','#1C1B1A','#E8451E','#F5F0E8'],
+frame: ['#E6DDD0','M45 35h110v132H45z','M57 47h86v108H57z','M57 155l30-48 20 28 14-18 22 38z','#8A5A3B','#FBF8F3','#E8451E'],
+resin: ['#D9E2E0','M100 45c45 0 70 25 70 62s-30 60-70 60-70-23-70-60 25-62 70-62z','M52 110c25-40 55 25 96-18 8 40-20 62-48 62s-48-20-48-44z','M75 80a9 9 0 1 0 .1 0zM122 70a6 6 0 1 0 .1 0zM110 125a11 11 0 1 0 .1 0z','#FBF8F3','#3F7F7A','#E8A33D'],
+bouquet: ['#F0DBD5','M62 100h76l-30 68H92z','M97 100L70 62l6-4 28 40zM100 98l2-50h7l-3 50zM105 98l26-38 6 4-25 38z','M70 38a22 22 0 1 0 .1 0zM107 24a22 22 0 1 0 .1 0zM137 44a20 20 0 1 0 .1 0z','#C9A77C','#56704A','#E8451E'],
+hamper: ['#EDE0CC','M38 100h124l-12 66H50z','M62 100V62h30v38zM100 100V50q14-18 28 0v50zM132 100V76h18v24z','M32 92h136v14H32zM94 106h12v60H94z','#B88655','#5E7155','#E8451E'],
+candle: ['#E4DAE0','M68 88h64v78H68z','M97 70h6v18h-6z','M100 30q24 28 0 42-24-14 0-42z','#F7E7C4','#1C1B1A','#E8451E'],
+hoodie: ['#D8DCE4','M75 45l-35 22-18 78 24 5 14-52v69h80V98l14 52 24-5-18-78-35-22z','M75 45q4-24 25-24t25 24q-10 22-25 22T75 45z','M75 125h50l8 30H67z','#E8451E','#B9300F','#B9300F'],
+bottle: ['#DEE4D8','M72 70q0-14 16-18V40h24v12q16 4 16 18v90q0 8-8 8H80q-8 0-8-8z','M86 24h28v16H86z','M72 95h56v40H72z','#2F4A46','#1C1B1A','#F5F0E8'],
+jewel: ['#EADFD3','M45 35q10 95 55 100 45-5 55-100h-5q-12 88-50 94-38-6-50-94z','M100 126a8 8 0 1 0 .1 0z','M100 140l20 18-20 16-20-16z','#9A7430','#9A7430','#E8451E']
+}[this.props.kind ?? 'hamper'];
+return { bg: k[0], a: k[1], b: k[2], c: k[3], c1: k[4], c2: k[5], c3: k[6] };
+}
+}
+</script>
+</body>
+</html>

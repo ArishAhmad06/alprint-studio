@@ -31,9 +31,20 @@ export type VariantRecord = {
   updatedAt: Temporal.Instant;
 };
 
+export type MediaRecord = {
+  id: string;
+  productId: string;
+  type: "IMAGE" | "VIDEO" | "MODEL_3D";
+  url: string;
+  altText: string | null;
+  sortOrder: number;
+  isPrimary: boolean;
+};
+
 export type ProductWithRelations = ProductRecord & {
   variants: VariantRecord[];
   categoryIds: string[];
+  media: MediaRecord[];
 };
 
 export type ListProductsParams = {
@@ -92,6 +103,20 @@ export type CategoryRefDto = {
   slug: string;
 };
 
+export type PrimaryImageDto = {
+  url: string;
+  altText: string | null;
+};
+
+export type PublicMediaDto = {
+  id: string;
+  type: "IMAGE" | "VIDEO" | "MODEL_3D";
+  url: string;
+  altText: string | null;
+  sortOrder: number;
+  isPrimary: boolean;
+};
+
 export type PublicVariantDto = {
   id: string;
   sku: string;
@@ -116,11 +141,13 @@ export type PublicProductListItemDto = {
   isCustomizable: boolean;
   priceFrom: string | null;
   variantCount: number;
+  primaryImage: PrimaryImageDto | null;
   categories: CategoryRefDto[];
 };
 
 export type PublicProductDetailDto = PublicProductListItemDto & {
   variants: PublicVariantDto[];
+  media: PublicMediaDto[];
 };
 
 export type AdminProductListItemDto = {
