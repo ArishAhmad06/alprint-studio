@@ -130,7 +130,12 @@ const selectPrimaryImage = (
     return a.id.localeCompare(b.id);
   });
 
-  const chosen = sorted[0];
+  const chosen = sorted.at(0);
+
+  if (!chosen) {
+    return null;
+  }
+
   return {
     url: chosen.url,
     altText: chosen.altText,
